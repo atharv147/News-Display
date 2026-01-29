@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Task 2 - News Display</title>
+</head>
+
+<body>
+    <h1>Task 2: News Display Widget</h1>
+
+    <button onclick="showNews()">Load Latest News</button>
+
+    <h2>News Headlines:</h2>
+    <div id="news">Click button to load news headlines</div>
+
+    <script>
+
+        async function showNews() {
+            var newsDiv = document.getElementById('news');
+
+            newsDiv.innerHTML = 'Loading news...';
+
+            try {
+
+                var response = await fetch('https://api.rss2json.com/v1/api.json?rss_url=https://feeds.bbci.co.uk/news/world/rss.xml');
+                var data = await response.json();
+
+
+                var newsHTML = '<ul>';
+
+                for (var i = 0; i < 5; i++) {
+                    newsHTML = newsHTML + '<li><strong>' + data.items[i].title + '</strong></li>';
+                }
+
+                newsHTML = newsHTML + '</ul>';
+
+                newsDiv.innerHTML = newsHTML;
+
+            } catch (error) {
+                newsDiv.innerHTML = 'Error: Unable to load news';
+            }
+        }
+    </script>
+</body>
+
+</html>
